@@ -60,7 +60,7 @@ export default function Header({ onNavigate }) {
             Afzalliklar
           </button>
           <button
-            onClick={() => handleNavClick('mentor')}
+            onClick={() => handleNavClick('cta')}
             className="hover:text-[#a3e635] transition-colors cursor-pointer py-1.5"
           >
             Biz haqimizda
@@ -111,16 +111,10 @@ export default function Header({ onNavigate }) {
             Afzalliklar
           </button>
           <button
-            onClick={() => handleNavClick('mentor')}
+            onClick={() => handleNavClick('cta')}
             className="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-lime-500/10 hover:text-[#a3e635]"
           >
             Biz haqimizda
-          </button>
-          <button
-            onClick={() => handleNavClick('pricing')}
-            className="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-[#a3e635] hover:bg-lime-500/10"
-          >
-            Kurs narxi
           </button>
         </div>
       )}
