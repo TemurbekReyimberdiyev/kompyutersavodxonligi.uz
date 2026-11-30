@@ -23,23 +23,10 @@ export default function Header({ onNavigate }) {
           className="flex items-center gap-2.5 group shrink-0"
         >
           <img
-            src="/site-logo.jpg"
-            alt="Kompyuter Savodxonligi Logo"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-[#a3e635]/50 shadow-[0_0_18px_rgba(163,230,53,0.3)] group-hover:scale-105 transition-transform shrink-0"
+            src="/site-logo.png"
+            alt="Kompyuter Savodxonligi Kurs"
+            className="h-10 sm:h-12 w-auto object-contain group-hover:scale-[1.03] transition-transform shrink-0"
           />
-          <div className="flex flex-col leading-none">
-            <span className="text-xs sm:text-sm font-black tracking-wide text-white">
-              KOMPYUTER
-            </span>
-            <div className="flex items-center gap-1.5 mt-0.5">
-              <span className="text-[10px] sm:text-xs font-extrabold tracking-wide text-slate-200">
-                SAVODXONLIGI
-              </span>
-              <span className="bg-[#a3e635] text-[#050a07] text-[8px] sm:text-[9px] font-black tracking-wider px-1.5 py-0.5 rounded-xs">
-                KURS
-              </span>
-            </div>
-          </div>
         </a>
 
         {/* Center Nav Links */}
