@@ -21,20 +21,18 @@ export default function Header({ onNavigate }) {
           }}
           className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
         >
-          {/* IT Park Emblem SVG */}
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#84cc16]/15 border border-[#a3e635]/40 flex items-center justify-center shadow-[0_0_20px_rgba(163,230,53,0.25)] group-hover:scale-105 transition-transform">
-            <svg className="w-5 h-5 sm:w-6 sm:h-6 text-[#a3e635]" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="12" cy="6.5" r="2.5" />
-              <path d="M12 10.5c-2.5 0-4.8-1-6.5-2.6l-1.3 1.4C6 11.2 8.8 12.5 12 12.5s6-1.3 7.8-3.2l-1.3-1.4c-1.7 1.6-4 2.6-6.5 2.6z" />
-              <path d="M10.5 13.5h3v7.5h-3z" />
-            </svg>
-          </div>
+          {/* Sayt Logosi */}
+          <img
+            src="/site-logo.jpg"
+            alt="Kompyuter Savodxonligi Logo"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-[#a3e635]/50 shadow-[0_0_20px_rgba(163,230,53,0.3)] group-hover:scale-105 transition-transform shrink-0"
+          />
           <div className="flex flex-col leading-none">
-            <span className="text-sm sm:text-base font-black tracking-wider text-white">
-              IT PARK
+            <span className="text-sm sm:text-base font-black tracking-wide text-white">
+              KOMPYUTER
             </span>
             <span className="mt-0.5 inline-block bg-[#a3e635] text-[#050a07] text-[9px] sm:text-[10px] font-black tracking-widest px-1.5 py-0.5 rounded-xs w-fit">
-              KHOREZM
+              SAVODXONLIGI
             </span>
           </div>
         </a>

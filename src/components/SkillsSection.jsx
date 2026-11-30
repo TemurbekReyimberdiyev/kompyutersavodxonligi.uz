@@ -5,34 +5,48 @@ const skills = [
   {
     title: "Windows va kompyuter bilan ishlash",
     icon: (
-      <div className="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shadow-lg">
-        <svg className="w-7 h-7 text-sky-400" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z" />
-        </svg>
+      <div className="w-12 h-12 flex items-center justify-center">
+        <img
+          src="/logo-windows.png"
+          alt="Windows 11"
+          className="w-11 h-11 object-contain drop-shadow-[0_6px_16px_rgba(56,189,248,0.45)]"
+        />
       </div>
     ),
   },
   {
     title: "Hujjatlar tayyorlash (Word)",
     icon: (
-      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-black text-xl shadow-[0_6px_20px_rgba(37,99,235,0.45)] border border-blue-400/40">
-        W
+      <div className="w-12 h-12 flex items-center justify-center">
+        <img
+          src="/logo-word.png"
+          alt="Microsoft Word"
+          className="w-11 h-11 object-contain drop-shadow-[0_6px_16px_rgba(37,99,235,0.45)]"
+        />
       </div>
     ),
   },
   {
     title: "Jadvallar va hisob-kitob (Excel)",
     icon: (
-      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 flex items-center justify-center text-white font-black text-xl shadow-[0_6px_20px_rgba(16,185,129,0.45)] border border-emerald-400/40">
-        X
+      <div className="w-12 h-12 flex items-center justify-center">
+        <img
+          src="/logo-excel.png"
+          alt="Microsoft Excel"
+          className="w-11 h-11 object-contain drop-shadow-[0_6px_16px_rgba(16,185,129,0.45)]"
+        />
       </div>
     ),
   },
   {
     title: "Taqdimotlar yaratish (PowerPoint)",
     icon: (
-      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-black text-xl shadow-[0_6px_20px_rgba(234,88,12,0.45)] border border-orange-400/40">
-        P
+      <div className="w-12 h-12 flex items-center justify-center">
+        <img
+          src="/logo-powerpoint.png"
+          alt="Microsoft PowerPoint"
+          className="w-11 h-11 object-contain drop-shadow-[0_6px_16px_rgba(234,88,12,0.45)]"
+        />
       </div>
     ),
   },
