@@ -1,209 +1,176 @@
-import React, { useState } from 'react';
-import { ClipboardList, ChevronDown, PlayCircle, Send, CheckCircle2 } from 'lucide-react';
-import { modules5Data } from '../data/lessonsData';
+import React from 'react';
+import { Monitor, CheckCircle2, User, FileCheck2, Play, Globe, Flag } from 'lucide-react';
 
-const romanNumerals = ['I', 'II', 'III', 'IV', 'V'];
-
-const summaryModules = [
+const timelineModules = [
   {
-    roman: 'I',
+    num: '01',
     title: 'Kompyuter bilan tanishuv',
-    count: '3 ta mavzu',
-    desc: 'Kompyuter, operatsion tizim, internet va brauzerlar',
+    count: '(3 ta dars)',
+    desc: 'Asosiy tushunchalar, qurilmalar, sozlamalar',
+    icon: (
+      <img
+        src="/logo-windows.png"
+        alt="Windows"
+        className="w-8 h-8 object-contain"
+      />
+    ),
   },
   {
-    roman: 'II',
-    title: 'Word',
-    count: '9 ta mavzu',
-    desc: 'Hujjatlar, stillar, jadvallar, rasmlar va boshqa imkoniyatlar',
+    num: '02',
+    title: 'Microsoft Word',
+    count: '(4 ta dars)',
+    desc: 'Matn bilan ishlash, formatlash, hujjat tayyorlash',
+    icon: (
+      <img
+        src="/logo-word.png"
+        alt="Microsoft Word"
+        className="w-8 h-8 object-contain"
+      />
+    ),
   },
   {
-    roman: 'III',
-    title: 'Excel',
-    count: '8 ta mavzu',
-    desc: 'Jadvallar, formulalar, funksiyalar, tahlil va hisobotlar',
+    num: '03',
+    title: 'Microsoft Excel',
+    count: '(5 ta dars)',
+    desc: 'Jadvallar, formulalar, hisob-kitoblar, amaliy misollar',
+    icon: (
+      <img
+        src="/logo-excel.png"
+        alt="Microsoft Excel"
+        className="w-8 h-8 object-contain"
+      />
+    ),
   },
   {
-    roman: 'IV',
-    title: 'PowerPoint',
-    count: '2 ta mavzu',
-    desc: 'Slaydlar, dizayn va taqdimotlar',
+    num: '04',
+    title: 'Microsoft PowerPoint',
+    count: '(3 ta dars)',
+    desc: 'Taqdimotlar yaratish, dizayn va effektlar',
+    icon: (
+      <img
+        src="/logo-powerpoint.png"
+        alt="Microsoft PowerPoint"
+        className="w-8 h-8 object-contain"
+      />
+    ),
   },
   {
-    roman: 'V',
-    title: 'Amaliy qism',
-    count: '2 ta mavzu',
-    desc: 'Printer, skaner bilan ishlash va yakuniy imtihon',
+    num: '05',
+    title: 'Internet va onlayn xizmatlar',
+    count: '(4 ta dars)',
+    desc: "Qidiruv, e-pochta, bulutli xizmatlar, onlayn to'lovlar",
+    icon: (
+      <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+        <Globe className="w-5 h-5" />
+      </div>
+    ),
+  },
+  {
+    num: '06',
+    title: 'Amaliy loyiha va yakun',
+    count: '(5 ta dars)',
+    desc: 'Kompleks topshiriqlar va yakuniy loyiha',
+    icon: (
+      <div className="w-8 h-8 rounded-lg bg-[#a3e635]/15 border border-[#a3e635]/35 flex items-center justify-center text-[#a3e635]">
+        <Flag className="w-5 h-5" />
+      </div>
+    ),
   },
 ];
 
 export default function LessonsSection({ onOpenPreview }) {
-  const [showFullDetails, setShowFullDetails] = useState(false);
-  const [openModuleId, setOpenModuleId] = useState(1);
-
   return (
-    <section id="lessons" className="py-10 sm:py-16 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Main Reference Card: Kurs dasturi (24 ta mavzu) */}
-        <div className="dark-glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
-          <div className="absolute -right-24 -bottom-24 w-96 h-96 bg-[#a3e635]/12 blur-[100px] rounded-full pointer-events-none" />
+    <section id="lessons" className="py-10 sm:py-14 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        {/* Heading */}
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <h2 className="text-2xl xs:text-3xl sm:text-4xl font-black text-white tracking-tight">
+            Kurs dasturi
+          </h2>
+          <span className="text-lg sm:text-2xl font-extrabold text-[#a3e635]">
+            (2 oy, 24 ta dars)
+          </span>
+        </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            {/* Left Heading */}
-            <div className="lg:col-span-3 flex flex-col items-start gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#a3e635]/15 border border-[#a3e635]/40 flex items-center justify-center text-[#a3e635] shrink-0">
-                  <ClipboardList className="w-6 h-6" />
+        {/* 2-Column Layout: 01-06 Timeline + Video Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: 01-06 Vertical Timeline */}
+          <div className="lg:col-span-7 relative space-y-5">
+            {/* Vertical dashed line connecting badges */}
+            <div className="absolute left-[18px] top-5 bottom-5 w-px border-l-2 border-dashed border-[#a3e635]/35 pointer-events-none" />
+
+            {timelineModules.map((mod) => (
+              <div
+                key={mod.num}
+                className="relative flex items-center gap-4 group"
+              >
+                {/* Number Pill */}
+                <div className="relative z-10 w-9 h-9 rounded-lg bg-[#0c1c11] border border-[#a3e635]/50 text-[#a3e635] text-xs font-black flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(163,230,53,0.18)]">
+                  {mod.num}
                 </div>
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                    Kurs dasturi
-                  </h2>
-                  <p className="text-sm sm:text-base font-bold text-[#a3e635]">
-                    (24 ta mavzu)
+
+                {/* Program Icon */}
+                <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  {mod.icon}
+                </div>
+
+                {/* Text */}
+                <div className="min-w-0">
+                  <h3 className="text-sm sm:text-base font-extrabold text-white leading-snug">
+                    {mod.title}{' '}
+                    <span className="text-xs sm:text-sm font-semibold text-[#a3e635]/90">
+                      {mod.count}
+                    </span>
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5 leading-snug">
+                    {mod.desc}
                   </p>
                 </div>
               </div>
-
-              <button
-                onClick={() => setShowFullDetails(!showFullDetails)}
-                className="mt-2 inline-flex items-center gap-2 text-xs font-bold text-[#a3e635] hover:text-white bg-[#a3e635]/10 hover:bg-[#a3e635]/20 border border-[#a3e635]/30 px-4 py-2 rounded-xl transition-all cursor-pointer"
-              >
-                <span>{showFullDetails ? "Batafsil ro'yxatni yopish" : "24 ta darsni ko'rish"}</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${showFullDetails ? 'rotate-180' : ''}`} />
-              </button>
-            </div>
-
-            {/* Center: I - V Roman Module List */}
-            <div className="lg:col-span-5 space-y-4">
-              {summaryModules.map((mod, idx) => (
-                <div
-                  key={idx}
-                  onClick={() => {
-                    setShowFullDetails(true);
-                    setOpenModuleId(idx + 1);
-                  }}
-                  className="flex items-start gap-3 group cursor-pointer"
-                >
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#a3e635] mt-2 shrink-0 shadow-[0_0_10px_#a3e635]" />
-                  <div>
-                    <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-[#a3e635] transition-colors">
-                      {mod.roman}. {mod.title}{' '}
-                      <span className="text-slate-400 font-semibold text-xs sm:text-sm">
-                        ({mod.count})
-                      </span>
-                    </h3>
-                    <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                      {mod.desc}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Right: Curriculum Laptop */}
-            <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <img
-                src="/curriculum-laptop.jpg"
-                alt="Kurs dasturi — 24 ta amaliy mavzu"
-                className="w-full max-w-xs sm:max-w-sm rounded-2xl object-cover shadow-[0_15px_45px_-10px_rgba(163,230,53,0.2)] border border-lime-500/20"
-              />
-            </div>
+            ))}
           </div>
 
-          {/* Expandable Full 24 Lessons Accordion */}
-          {showFullDetails && (
-            <div className="mt-8 pt-8 border-t border-lime-500/20 space-y-3 relative z-10">
-              {modules5Data.map((mod, idx) => {
-                const isOpen = openModuleId === mod.id;
-                return (
-                  <div
-                    key={mod.id}
-                    className="rounded-2xl bg-[#050c07]/90 border border-lime-500/20 overflow-hidden"
-                  >
-                    <button
-                      onClick={() => setOpenModuleId(isOpen ? null : mod.id)}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-lime-500/5 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-8 h-8 rounded-lg bg-[#a3e635]/15 border border-[#a3e635]/40 text-[#a3e635] text-xs font-black flex items-center justify-center shrink-0">
-                          {romanNumerals[idx]}
-                        </span>
-                        <div className="min-w-0">
-                          <h4 className="text-sm sm:text-base font-bold text-white truncate">
-                            {mod.title}
-                          </h4>
-                          <p className="text-xs text-slate-400 truncate">{mod.subtitle}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3 shrink-0">
-                        <span className="text-xs font-bold text-[#a3e635] hidden sm:inline">
-                          {mod.lessonsCount} ta dars
-                        </span>
-                        <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-[#a3e635]' : ''}`} />
-                      </div>
-                    </button>
+          {/* Right: Video Preview Card */}
+          <div className="lg:col-span-5">
+            <div
+              onClick={onOpenPreview}
+              className="dark-glass-card rounded-3xl overflow-hidden cursor-pointer group relative"
+            >
+              <div className="relative aspect-[16/10] bg-[#061009] overflow-hidden">
+                <img
+                  src="/curriculum-laptop.jpg"
+                  alt="Kurs haqida qisqa video"
+                  className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050a07] via-[#050a07]/25 to-transparent" />
 
-                    {isOpen && (
-                      <div className="px-5 pb-4 pt-2 border-t border-lime-500/10 divide-y divide-white/5">
-                        {mod.lessons.map((lesson) => (
-                          <div
-                            key={lesson.number}
-                            className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
-                          >
-                            <div className="flex items-start gap-3">
-                              <span className="text-xs font-extrabold text-[#a3e635] bg-[#a3e635]/10 px-2 py-0.5 rounded-md mt-0.5">
-                                #{lesson.number}
-                              </span>
-                              <div>
-                                <h5 className="text-xs sm:text-sm font-bold text-slate-100">
-                                  {lesson.title}
-                                </h5>
-                                <p className="text-[11px] text-slate-400 mt-0.5">{lesson.desc}</p>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2.5 shrink-0 pl-9 sm:pl-0">
-                              <span className="text-[11px] text-slate-400">{lesson.duration}</span>
-                              {lesson.isPreview ? (
-                                <button
-                                  onClick={onOpenPreview}
-                                  className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#a3e635] text-[#050a07] px-3 py-1.5 rounded-lg hover:bg-[#bef264] cursor-pointer"
-                                >
-                                  <PlayCircle className="w-3.5 h-3.5" />
-                                  <span>Bepul ko&apos;rish</span>
-                                </button>
-                              ) : (
-                                <a
-                                  href="https://t.me/temuurbek_21"
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#a3e635] bg-[#a3e635]/10 border border-[#a3e635]/30 px-3 py-1.5 rounded-lg hover:bg-[#a3e635]/20"
-                                >
-                                  <Send className="w-3 h-3" />
-                                  <span>Yopiq guruh</span>
-                                </a>
-                              )}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                {/* Centered Play Button */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-white/15 backdrop-blur-md border-2 border-[#a3e635] flex items-center justify-center text-white shadow-[0_0_30px_rgba(163,230,53,0.45)] group-hover:scale-110 transition-transform">
+                    <Play className="w-7 h-7 fill-white ml-1" />
                   </div>
-                );
-              })}
+                </div>
+
+                {/* Bottom Overlay Title + Timestamp */}
+                <div className="absolute inset-x-0 bottom-0 px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white">
+                  <div className="flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-md bg-[#a3e635]/20 border border-[#a3e635]/50 text-[#a3e635] flex items-center justify-center">
+                      <Play className="w-3 h-3 fill-current" />
+                    </span>
+                    <span>Kurs haqida qisqa video</span>
+                  </div>
+                  <span className="text-slate-300 font-semibold text-xs">02:35</span>
+                </div>
+              </div>
             </div>
-          )}
+          </div>
         </div>
 
-        {/* 4 Bottom Guarantees Strip (matching reference directly below Kurs dasturi) */}
+        {/* 4 Bottom Guarantees Strip */}
         <div className="dark-glass-card rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-lime-500/15">
           <div className="flex items-center gap-3 pt-2 sm:pt-0 sm:px-2">
             <div className="w-10 h-10 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                <polyline points="2 12 12 17 22 12" />
-                <polyline points="2 17 12 22 22 17" />
-              </svg>
+              <Monitor className="w-5 h-5" />
             </div>
             <span className="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
               Nazariya va amaliy mashg&apos;ulotlar
@@ -212,10 +179,7 @@ export default function LessonsSection({ onOpenPreview }) {
 
           <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-4">
             <div className="w-10 h-10 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <rect x="2" y="3" width="20" height="14" rx="2" />
-                <line x1="2" y1="20" x2="22" y2="20" />
-              </svg>
+              <CheckCircle2 className="w-5 h-5" />
             </div>
             <span className="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
               Amaliy loyihalar va topshiriqlar
@@ -224,12 +188,7 @@ export default function LessonsSection({ onOpenPreview }) {
 
           <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-4">
             <div className="w-10 h-10 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
+              <User className="w-5 h-5" />
             </div>
             <span className="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
               Tajribali o&apos;qituvchilar
@@ -238,10 +197,10 @@ export default function LessonsSection({ onOpenPreview }) {
 
           <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-4">
             <div className="w-10 h-10 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
-              <CheckCircle2 className="w-5 h-5" />
+              <FileCheck2 className="w-5 h-5" />
             </div>
             <span className="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
-              Kurs yakunida bilimni baholash
+              Kurs yakunida sertifikat
             </span>
           </div>
         </div>

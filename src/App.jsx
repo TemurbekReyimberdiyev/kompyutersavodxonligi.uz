@@ -4,7 +4,6 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import AudienceSection from './components/AudienceSection';
 import BenefitsSection from './components/BenefitsSection';
-import SkillsSection from './components/SkillsSection';
 import LessonsSection from './components/LessonsSection';
 import Footer from './components/Footer';
 
@@ -24,11 +23,8 @@ export default function App() {
       <Header onNavigate={handleNavigate} />
 
       <main className="flex-1">
-        {/* 1. Hero */}
-        <Hero
-          onGoToLessons={() => handleNavigate('lessons')}
-          onGoToVideo={() => setVideoOpen(true)}
-        />
+        {/* 1. Hero + 5-Card Feature Strip */}
+        <Hero onGoToLessons={() => handleNavigate('lessons')} />
 
         {/* 2. Kimlar uchun foydali? */}
         <AudienceSection />
@@ -36,17 +32,14 @@ export default function App() {
         {/* 3. Kompyuter savodxonligi sizga nima beradi? */}
         <BenefitsSection />
 
-        {/* 4. Kursda nimalarni o'rganasiz? */}
-        <SkillsSection />
-
-        {/* 5. Kurs dasturi (24 ta mavzu) + 4 talik chiziq */}
+        {/* 4. Kurs dasturi (2 oy, 24 ta dars) + Video Card + 4-Card Strip */}
         <LessonsSection onOpenPreview={() => setVideoOpen(true)} />
       </main>
 
-      {/* 6. O'z imkoniyatlaringizni kengaytiring! */}
+      {/* 5. O'z imkoniyatlaringizni kengaytiring! */}
       <Footer />
 
-      {/* Video Modal (opens when clicking "Kurs haqida video") */}
+      {/* Video Modal */}
       {videoOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
@@ -58,7 +51,7 @@ export default function App() {
           >
             <div className="bg-[#07110a] px-4 py-3 flex items-center justify-between border-b border-lime-500/20">
               <span className="text-xs sm:text-sm font-bold text-white">
-                Kurs haqida video • 1-Dars Namoyishi
+                Kurs haqida qisqa video • 02:35
               </span>
               <button
                 onClick={() => setVideoOpen(false)}
@@ -72,7 +65,7 @@ export default function App() {
               <iframe
                 className="w-full h-full"
                 src="https://www.youtube-nocookie.com/embed/8aGhZQkoFbQ?rel=0"
-                title="Kompyuter Savodxonligi Kurs haqida video"
+                title="Kompyuter Savodxonligi Kurs haqida qisqa video"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen

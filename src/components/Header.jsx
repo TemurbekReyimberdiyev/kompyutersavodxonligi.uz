@@ -10,62 +10,78 @@ export default function Header({ onNavigate }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#050a07]/85 backdrop-blur-xl border-b border-lime-500/15">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-        {/* IT PARK KHOREZM Logo */}
+    <header className="sticky top-0 z-50 bg-[#050a07]/90 backdrop-blur-xl border-b border-lime-500/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+        {/* Left: Sayt Logosi */}
         <a
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('hero');
           }}
-          className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
+          className="flex items-center gap-2.5 group shrink-0"
         >
-          {/* Sayt Logosi */}
           <img
             src="/site-logo.jpg"
             alt="Kompyuter Savodxonligi Logo"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-[#a3e635]/50 shadow-[0_0_20px_rgba(163,230,53,0.3)] group-hover:scale-105 transition-transform shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-[#a3e635]/50 shadow-[0_0_18px_rgba(163,230,53,0.3)] group-hover:scale-105 transition-transform shrink-0"
           />
           <div className="flex flex-col leading-none">
-            <span className="text-sm sm:text-base font-black tracking-wide text-white">
+            <span className="text-xs sm:text-sm font-black tracking-wide text-white">
               KOMPYUTER
             </span>
-            <span className="mt-0.5 inline-block bg-[#a3e635] text-[#050a07] text-[9px] sm:text-[10px] font-black tracking-widest px-1.5 py-0.5 rounded-xs w-fit">
-              SAVODXONLIGI
-            </span>
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <span className="text-[10px] sm:text-xs font-extrabold tracking-wide text-slate-200">
+                SAVODXONLIGI
+              </span>
+              <span className="bg-[#a3e635] text-[#050a07] text-[8px] sm:text-[9px] font-black tracking-wider px-1.5 py-0.5 rounded-xs">
+                KURS
+              </span>
+            </div>
           </div>
         </a>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-2 lg:gap-7 text-xs lg:text-sm font-medium text-slate-300">
+        {/* Center Nav Links */}
+        <nav className="hidden lg:flex items-center gap-6 text-xs xl:text-sm font-medium text-slate-300">
           <button
             onClick={() => handleNavClick('hero')}
-            className="hover:text-[#a3e635] transition-colors cursor-pointer py-1.5"
+            className="text-white font-semibold border-b-2 border-[#a3e635] pb-1 cursor-pointer"
           >
             Bosh sahifa
           </button>
           <button
             onClick={() => handleNavClick('lessons')}
-            className="hover:text-[#a3e635] transition-colors cursor-pointer py-1.5"
+            className="hover:text-[#a3e635] transition-colors pb-1 cursor-pointer"
           >
             Kurs dasturi
           </button>
           <button
+            onClick={() => handleNavClick('audience')}
+            className="hover:text-[#a3e635] transition-colors pb-1 cursor-pointer"
+          >
+            Ustozlar
+          </button>
+          <button
             onClick={() => handleNavClick('benefits')}
-            className="hover:text-[#a3e635] transition-colors cursor-pointer py-1.5"
+            className="hover:text-[#a3e635] transition-colors pb-1 cursor-pointer"
           >
             Afzalliklar
           </button>
           <button
-            onClick={() => handleNavClick('cta')}
-            className="hover:text-[#a3e635] transition-colors cursor-pointer py-1.5"
+            onClick={() => handleNavClick('audience')}
+            className="hover:text-[#a3e635] transition-colors pb-1 cursor-pointer"
           >
-            Biz haqimizda
+            Fikrlar
+          </button>
+          <button
+            onClick={() => handleNavClick('cta')}
+            className="hover:text-[#a3e635] transition-colors pb-1 cursor-pointer"
+          >
+            FAQ
           </button>
         </nav>
 
-        {/* Right Actions */}
+        {/* Right CTA */}
         <div className="flex items-center gap-2.5">
           <a
             href="https://t.me/temuurbek_21"
@@ -80,7 +96,7 @@ export default function Header({ onNavigate }) {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Menyu"
-            className="md:hidden p-2 rounded-xl bg-white/5 border border-lime-500/20 text-slate-200 hover:text-[#a3e635] cursor-pointer"
+            className="lg:hidden p-2 rounded-xl bg-white/5 border border-lime-500/20 text-slate-200 hover:text-[#a3e635] cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -89,10 +105,10 @@ export default function Header({ onNavigate }) {
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#07110a]/95 backdrop-blur-xl border-b border-lime-500/20 px-4 py-4 space-y-2">
+        <div className="lg:hidden bg-[#07110a]/95 backdrop-blur-xl border-b border-lime-500/20 px-4 py-4 space-y-1.5">
           <button
             onClick={() => handleNavClick('hero')}
-            className="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-lime-500/10 hover:text-[#a3e635]"
+            className="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-[#a3e635] bg-lime-500/10"
           >
             Bosh sahifa
           </button>
@@ -100,7 +116,7 @@ export default function Header({ onNavigate }) {
             onClick={() => handleNavClick('lessons')}
             className="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-lime-500/10 hover:text-[#a3e635]"
           >
-            Kurs dasturi (24 ta mavzu)
+            Kurs dasturi
           </button>
           <button
             onClick={() => handleNavClick('benefits')}
@@ -109,10 +125,16 @@ export default function Header({ onNavigate }) {
             Afzalliklar
           </button>
           <button
+            onClick={() => handleNavClick('audience')}
+            className="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-lime-500/10 hover:text-[#a3e635]"
+          >
+            Kimlar uchun
+          </button>
+          <button
             onClick={() => handleNavClick('cta')}
             className="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-lime-500/10 hover:text-[#a3e635]"
           >
-            Biz haqimizda
+            Kursga yozilish
           </button>
         </div>
       )}
