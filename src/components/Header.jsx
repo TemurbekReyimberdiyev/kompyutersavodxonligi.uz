@@ -20,13 +20,26 @@ export default function Header({ onNavigate }) {
             e.preventDefault();
             handleNavClick('hero');
           }}
-          className="flex items-center group min-w-0 shrink"
+          className="flex items-center gap-2.5 group min-w-0 shrink"
         >
           <img
             src="/site-logo.png"
-            alt="Kompyuter Savodxonligi Kurs"
-            className="h-7 xs:h-8 sm:h-11 max-w-[165px] xs:max-w-[205px] sm:max-w-none w-auto object-contain group-hover:scale-[1.03] transition-transform"
+            alt="Kompyuter Savodxonligi Kurs Logo"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl object-contain group-hover:scale-105 transition-transform shrink-0"
           />
+          <div className="flex flex-col leading-none">
+            <span className="text-xs sm:text-sm font-black tracking-wide text-white">
+              KOMPYUTER
+            </span>
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <span className="text-[10px] sm:text-xs font-extrabold tracking-wide text-slate-200">
+                SAVODXONLIGI
+              </span>
+              <span className="bg-[#a3e635] text-[#050a07] text-[8px] sm:text-[9px] font-black tracking-wider px-1.5 py-0.5 rounded-xs">
+                KURS
+              </span>
+            </div>
+          </div>
         </a>
 
         {/* Center Nav Links */}
