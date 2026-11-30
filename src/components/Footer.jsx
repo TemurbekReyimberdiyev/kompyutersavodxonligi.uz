@@ -3,9 +3,9 @@ import { Icon } from '@iconify/react';
 
 export default function Footer() {
   return (
-    <section id="cta" className="pt-4 pb-12 sm:pb-16 relative overflow-hidden">
+    <section id="cta" className="pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] sm:pb-16 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="dark-glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div className="dark-glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 relative overflow-hidden">
           <div className="absolute -left-16 -bottom-16 w-72 h-72 bg-[#a3e635]/20 blur-[90px] rounded-full pointer-events-none" />
           <div className="absolute -right-16 -top-16 w-72 h-72 bg-emerald-500/15 blur-[90px] rounded-full pointer-events-none" />
 

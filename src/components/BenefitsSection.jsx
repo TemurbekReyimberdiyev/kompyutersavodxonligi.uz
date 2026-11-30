@@ -13,7 +13,7 @@ export default function BenefitsSection() {
   return (
     <section id="benefits" className="py-8 sm:py-12 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="dark-glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div className="dark-glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-10 lg:p-12 relative overflow-hidden">
           <div className="absolute -left-20 top-1/2 -translate-y-1/2 w-80 h-80 bg-[#a3e635]/15 blur-[90px] rounded-full pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">

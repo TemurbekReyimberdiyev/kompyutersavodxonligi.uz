@@ -45,11 +45,11 @@ export default function AudienceSection() {
           </div>
 
           {/* Right 4 Portrait Cards */}
-          <div className="lg:col-span-9 grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
+          <div className="lg:col-span-9 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
             {audienceItems.map((item, idx) => (
               <div
                 key={idx}
-                className="dark-glass-card rounded-2xl overflow-hidden flex flex-col items-center pb-5 px-2.5 group hover:-translate-y-1"
+                className="dark-glass-card rounded-2xl overflow-hidden flex flex-col items-center pb-4 sm:pb-5 px-2 sm:px-2.5 group hover:-translate-y-1"
               >
                 {/* Portrait Image */}
                 <div className="w-[calc(100%+1.25rem)] -mx-2.5 aspect-[4/3] sm:aspect-square overflow-hidden relative bg-[#07120a]">
