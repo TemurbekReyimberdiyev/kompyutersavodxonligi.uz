@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { Icon } from '@iconify/react';
 
 const benefits = [
   'Kompyuterda mustaqil va ishonchli ishlash',
@@ -41,9 +41,10 @@ export default function BenefitsSection() {
                   key={idx}
                   className="flex items-center gap-3 text-xs sm:text-sm font-medium text-slate-100"
                 >
-                  <div className="w-6 h-6 rounded-full bg-[#a3e635] text-[#050a07] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(163,230,53,0.4)]">
-                    <CheckCircle2 className="w-3.5 h-3.5 stroke-[2.7]" />
-                  </div>
+                  <Icon
+                    icon="solar:check-circle-bold"
+                    className="w-6 h-6 text-[#a3e635] shrink-0 drop-shadow-[0_0_8px_rgba(163,230,53,0.45)]"
+                  />
                   <span>{item}</span>
                 </div>
               ))}

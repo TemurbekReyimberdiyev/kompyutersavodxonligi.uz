@@ -1,30 +1,30 @@
 import React from 'react';
-import { GraduationCap, Briefcase, BarChart3, Users } from 'lucide-react';
+import { Icon } from '@iconify/react';
 
 const audienceItems = [
   {
     title: 'Talabalar uchun',
     desc: "Ta'limda samarali foydalanish",
     image: '/audience-student.jpg',
-    icon: GraduationCap,
+    icon: 'solar:user-rounded-bold-duotone',
   },
   {
     title: "O'qituvchilar uchun",
     desc: 'Dars jarayonini raqamlashtirish',
     image: '/audience-teacher.jpg',
-    icon: Briefcase,
+    icon: 'solar:case-bold-duotone',
   },
   {
     title: 'Ishchilar uchun',
     desc: 'Ishda unumdorlikni oshirish',
     image: '/audience-worker.jpg',
-    icon: BarChart3,
+    icon: 'solar:chart-square-bold-duotone',
   },
   {
     title: 'Kundalik hayotda foydalanmoqchilar uchun',
     desc: "Onlayn xizmatlar, to'lovlar va boshqa qulayliklar",
     image: '/audience-user.jpg',
-    icon: Users,
+    icon: 'solar:users-group-rounded-bold-duotone',
   },
 ];
 
@@ -46,39 +46,36 @@ export default function AudienceSection() {
 
           {/* Right 4 Portrait Cards */}
           <div className="lg:col-span-9 grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
-            {audienceItems.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={idx}
-                  className="dark-glass-card rounded-2xl overflow-hidden flex flex-col items-center pb-5 px-2.5 group hover:-translate-y-1"
-                >
-                  {/* Portrait Image */}
-                  <div className="w-[calc(100%+1.25rem)] -mx-2.5 aspect-[4/3] sm:aspect-square overflow-hidden relative bg-[#07120a]">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#08120b] to-transparent" />
-                  </div>
-
-                  {/* Overlapping Circular Neon Badge */}
-                  <div className="-mt-6 relative z-10 w-10 h-10 rounded-full bg-[#0a1a0f] border-2 border-[#a3e635]/70 shadow-[0_0_20px_rgba(163,230,53,0.35)] flex items-center justify-center text-[#a3e635]">
-                    <Icon className="w-4.5 h-4.5" />
-                  </div>
-
-                  {/* Title & Subtitle */}
-                  <h3 className="mt-3 text-center text-xs sm:text-sm font-extrabold text-white leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-center text-[10px] sm:text-[11px] text-slate-400 leading-snug">
-                    {item.desc}
-                  </p>
+            {audienceItems.map((item, idx) => (
+              <div
+                key={idx}
+                className="dark-glass-card rounded-2xl overflow-hidden flex flex-col items-center pb-5 px-2.5 group hover:-translate-y-1"
+              >
+                {/* Portrait Image */}
+                <div className="w-[calc(100%+1.25rem)] -mx-2.5 aspect-[4/3] sm:aspect-square overflow-hidden relative bg-[#07120a]">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#08120b] to-transparent" />
                 </div>
-              );
-            })}
+
+                {/* Overlapping Circular Neon Badge */}
+                <div className="-mt-6 relative z-10 w-10 h-10 rounded-full bg-[#0a1a0f] border-2 border-[#a3e635]/70 shadow-[0_0_20px_rgba(163,230,53,0.35)] flex items-center justify-center text-[#a3e635]">
+                  <Icon icon={item.icon} className="w-5 h-5" />
+                </div>
+
+                {/* Title & Subtitle */}
+                <h3 className="mt-3 text-center text-xs sm:text-sm font-extrabold text-white leading-snug">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-center text-[10px] sm:text-[11px] text-slate-400 leading-snug">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Send, Menu, X } from 'lucide-react';
+import { Icon } from '@iconify/react';
+import { Menu, X } from 'lucide-react';
 
 export default function Header({ onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -89,7 +90,7 @@ export default function Header({ onNavigate }) {
             rel="noopener noreferrer"
             className="lime-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shrink-0"
           >
-            <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <Icon icon="fa6-brands:telegram" className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
             <span>Kursga yozilish</span>
           </a>
 

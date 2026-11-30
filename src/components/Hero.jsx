@@ -1,24 +1,12 @@
 import React from 'react';
-import {
-  GraduationCap,
-  Calendar,
-  PlayCircle,
-  BarChart2,
-  ArrowRight,
-  BookOpen,
-  Monitor,
-  Briefcase,
-  Globe,
-  ShieldCheck,
-  TrendingUp,
-} from 'lucide-react';
+import { Icon } from '@iconify/react';
 
 const topStripItems = [
-  { icon: Monitor, text: "Kompyuterni ishonchli boshqarish" },
-  { icon: Briefcase, text: "Ofis dasturlarida samarali ishlash" },
-  { icon: Globe, text: "Internet va onlayn xizmatlardan foydalanish" },
-  { icon: ShieldCheck, text: "Raqamli xavfsizlik va ma'lumotlarni himoya qilish" },
-  { icon: TrendingUp, text: "Ish va ta'limda samaradorlikni oshirish" },
+  { icon: 'solar:monitor-bold-duotone', text: "Kompyuterni ishonchli boshqarish" },
+  { icon: 'solar:case-minimalistic-bold-duotone', text: "Ofis dasturlarida samarali ishlash" },
+  { icon: 'solar:global-bold-duotone', text: "Internet va onlayn xizmatlardan foydalanish" },
+  { icon: 'solar:shield-check-bold-duotone', text: "Raqamli xavfsizlik va ma'lumotlarni himoya qilish" },
+  { icon: 'solar:graph-up-bold-duotone', text: "Ish va ta'limda samaradorlikni oshirish" },
 ];
 
 export default function Hero({ onGoToLessons }) {
@@ -34,7 +22,7 @@ export default function Hero({ onGoToLessons }) {
           <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-left z-10">
             {/* Top Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#a3e635]/10 border border-[#a3e635]/30 text-slate-200 text-xs font-semibold">
-              <GraduationCap className="w-4 h-4 text-[#a3e635]" />
+              <Icon icon="solar:square-academic-cap-bold-duotone" className="w-4.5 h-4.5 text-[#a3e635]" />
               <span>Boshlang&apos;ich va o&apos;rta daraja uchun</span>
             </div>
 
@@ -51,7 +39,7 @@ export default function Hero({ onGoToLessons }) {
             <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl">
               <div className="dark-glass-card rounded-xl sm:rounded-2xl p-3 sm:p-3.5 flex items-center gap-2.5">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
-                  <Calendar className="w-4 h-4" />
+                  <Icon icon="solar:calendar-bold-duotone" className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <span className="block text-[9px] sm:text-[11px] text-slate-400 truncate">
@@ -65,7 +53,7 @@ export default function Hero({ onGoToLessons }) {
 
               <div className="dark-glass-card rounded-xl sm:rounded-2xl p-3 sm:p-3.5 flex items-center gap-2.5">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
-                  <PlayCircle className="w-4 h-4" />
+                  <Icon icon="solar:play-circle-bold-duotone" className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <span className="block text-[9px] sm:text-[11px] text-slate-400 truncate">
@@ -79,7 +67,7 @@ export default function Hero({ onGoToLessons }) {
 
               <div className="dark-glass-card rounded-xl sm:rounded-2xl p-3 sm:p-3.5 flex items-center gap-2.5">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
-                  <BarChart2 className="w-4 h-4" />
+                  <Icon icon="solar:chart-bold-duotone" className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <span className="block text-[9px] sm:text-[11px] text-slate-400 truncate">
@@ -101,7 +89,7 @@ export default function Hero({ onGoToLessons }) {
                 className="lime-btn px-6 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm inline-flex items-center gap-2"
               >
                 <span>Kursga yozilish</span>
-                <ArrowRight className="w-4 h-4" />
+                <Icon icon="solar:arrow-right-bold" className="w-4 h-4" />
               </a>
 
               <button
@@ -109,7 +97,7 @@ export default function Hero({ onGoToLessons }) {
                 className="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-lime-500/35 hover:border-[#a3e635] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all cursor-pointer"
               >
                 <span>Kurs dasturi</span>
-                <BookOpen className="w-4 h-4 text-[#a3e635]" />
+                <Icon icon="solar:book-bookmark-bold-duotone" className="w-4.5 h-4.5 text-[#a3e635]" />
               </button>
             </div>
 
@@ -139,6 +127,7 @@ export default function Hero({ onGoToLessons }) {
               </div>
 
               <div className="flex items-center gap-2 bg-[#a3e635]/10 border border-[#a3e635]/30 px-3.5 py-1.5 rounded-full">
+                <Icon icon="solar:cup-star-bold-duotone" className="w-4.5 h-4.5 text-[#a3e635]" />
                 <span className="text-sm sm:text-base font-black text-[#a3e635]">4.9 / 5</span>
                 <span className="text-[11px] text-slate-300 font-medium">Tinglovchilar bahosi</span>
               </div>
@@ -160,22 +149,19 @@ export default function Hero({ onGoToLessons }) {
 
         {/* 5-Column Feature Strip directly below Hero */}
         <div className="dark-glass-card rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-lime-500/15">
-          {topStripItems.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={idx}
-                className="flex flex-col items-center text-center gap-2.5 pt-3 sm:pt-0 sm:px-3"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635]">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-medium text-slate-200 leading-snug">
-                  {item.text}
-                </span>
+          {topStripItems.map((item, idx) => (
+            <div
+              key={idx}
+              className="flex flex-col items-center text-center gap-2.5 pt-3 sm:pt-0 sm:px-3"
+            >
+              <div className="w-11 h-11 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shadow-[0_0_15px_rgba(163,230,53,0.12)]">
+                <Icon icon={item.icon} className="w-6 h-6" />
               </div>
-            );
-          })}
+              <span className="text-xs font-medium text-slate-200 leading-snug">
+                {item.text}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
