@@ -12,13 +12,11 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
             {/* Left: 3D Graduation Cap on Book */}
             <div className="md:col-span-3 flex justify-center">
-              <div className="relative flex items-center justify-center">
-                <div className="absolute inset-0 bg-[#a3e635]/20 blur-2xl rounded-full" />
-                <Icon
-                  icon="noto:graduation-cap"
-                  className="w-28 h-28 sm:w-32 sm:h-32 relative z-10 drop-shadow-[0_12px_25px_rgba(163,230,53,0.3)]"
-                />
-              </div>
+              <img
+                src="/cta-cap-book.jpg"
+                alt="Kompyuter savodxonligi sertifikati va bilimi"
+                className="w-48 sm:w-56 h-auto rounded-2xl object-cover border border-lime-500/20 shadow-[0_12px_35px_rgba(163,230,53,0.2)]"
+              />
             </div>
 
             {/* Middle: Heading & Copy */}

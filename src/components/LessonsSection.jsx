@@ -154,17 +154,11 @@ export default function LessonsSection({ onOpenPreview }) {
             >
               <div className="relative aspect-[16/10] bg-[#061009] overflow-hidden">
                 <img
-                  src="/curriculum-laptop.jpg"
+                  src="/video-monitor.jpg"
                   alt="Kurs haqida qisqa video"
-                  className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050a07] via-[#050a07]/25 to-transparent" />
-
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-white/15 backdrop-blur-md border-2 border-[#a3e635] flex items-center justify-center text-white shadow-[0_0_30px_rgba(163,230,53,0.45)] group-hover:scale-110 transition-transform">
-                    <Icon icon="solar:play-bold" className="w-7 h-7 text-white ml-0.5" />
-                  </div>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050a07] via-transparent to-transparent" />
 
                 <div className="absolute inset-x-0 bottom-0 px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white">
                   <div className="flex items-center gap-2">

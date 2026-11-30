@@ -126,10 +126,19 @@ export default function Hero({ onGoToLessons }) {
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 bg-[#a3e635]/10 border border-[#a3e635]/30 px-3.5 py-1.5 rounded-full">
-                <Icon icon="solar:cup-star-bold-duotone" className="w-4.5 h-4.5 text-[#a3e635]" />
-                <span className="text-sm sm:text-base font-black text-[#a3e635]">4.9 / 5</span>
-                <span className="text-[11px] text-slate-300 font-medium">Tinglovchilar bahosi</span>
+              <div className="flex flex-col items-start gap-1 bg-[#a3e635]/10 border border-[#a3e635]/30 px-4 py-1.5 rounded-2xl">
+                <div className="flex items-center gap-0.5 text-amber-400">
+                  <Icon icon="solar:star-bold" className="w-3.5 h-3.5" />
+                  <Icon icon="solar:star-bold" className="w-3.5 h-3.5" />
+                  <Icon icon="solar:star-bold" className="w-3.5 h-3.5" />
+                  <Icon icon="solar:star-bold" className="w-3.5 h-3.5" />
+                  <Icon icon="solar:star-bold" className="w-3.5 h-3.5" />
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Icon icon="solar:cup-star-bold-duotone" className="w-4 h-4 text-[#a3e635]" />
+                  <span className="text-sm font-black text-[#a3e635]">4.9 / 5</span>
+                  <span className="text-[11px] text-slate-300 font-medium">Tinglovchilar bahosi</span>
+                </div>
               </div>
             </div>
           </div>
