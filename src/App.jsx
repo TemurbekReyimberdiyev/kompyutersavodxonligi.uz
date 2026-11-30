@@ -1,8 +1,11 @@
 import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import VideoPreview from './components/VideoPreview';
+import AudienceSection from './components/AudienceSection';
+import BenefitsSection from './components/BenefitsSection';
+import SkillsSection from './components/SkillsSection';
 import LessonsSection from './components/LessonsSection';
+import VideoPreview from './components/VideoPreview';
 import ClosedGroupSection from './components/ClosedGroupSection';
 import CertificateSection from './components/CertificateSection';
 import Mentor from './components/Mentor';
@@ -19,39 +22,48 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-800">
-      {/* Header */}
+    <div className="min-h-screen flex flex-col bg-[#050a07] text-slate-100 lime-glow-bg">
+      {/* Sticky Dark Glass Header */}
       <Header onNavigate={handleNavigate} />
 
       <main className="flex-1">
-        {/* Hero */}
+        {/* 1. Hero Section */}
         <Hero
           onGoToLessons={() => handleNavigate('lessons')}
           onGoToVideo={() => handleNavigate('preview')}
         />
 
-        {/* 1-Lesson Video Preview */}
-        <VideoPreview />
+        {/* 2. Kimlar uchun foydali? (4 Portrait Cards) */}
+        <AudienceSection />
 
-        {/* 24 Lessons 5-Module Accordion & Table */}
+        {/* 3. Kompyuter savodxonligi sizga nima beradi? (Chart Laptop + 5 Checkmarks) */}
+        <BenefitsSection />
+
+        {/* 4. Kursda nimalarni o'rganasiz? (Skewed Ribbon + 6 Skill Cards) */}
+        <SkillsSection />
+
+        {/* 5. Kurs dasturi (24 ta mavzu) + 4 Guarantees Strip */}
         <LessonsSection
           onOpenPreview={() => handleNavigate('preview')}
         />
 
-        {/* Yopiq Telegram Kanal & Materiallar Bazasi */}
+        {/* 6. 1-Dars Bepul Video Preview */}
+        <VideoPreview />
+
+        {/* 7. Yopiq Telegram Kanal & Materiallar */}
         <ClosedGroupSection />
 
-        {/* Official Certificate Section */}
+        {/* 8. Rasmiy Sertifikat */}
         <CertificateSection />
 
-        {/* Mentor Info Card */}
+        {/* 9. Biz haqimizda & Bosh Mentor */}
         <Mentor />
 
-        {/* Pricing & Closed Telegram Group Details */}
+        {/* 10. Kurs Narxi & Rasmiy Poster */}
         <Pricing />
       </main>
 
-      {/* Minimal Footer */}
+      {/* Final CTA Banner & Footer */}
       <Footer />
 
       {/* Floating Telegram Button */}

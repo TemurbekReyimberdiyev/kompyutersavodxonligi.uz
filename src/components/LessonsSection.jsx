@@ -1,268 +1,251 @@
 import React, { useState } from 'react';
+import { ClipboardList, ChevronDown, PlayCircle, Send, CheckCircle2 } from 'lucide-react';
 import { modules5Data } from '../data/lessonsData';
-import { ChevronDown, Play, Send, Clock, Layers, CheckCircle2, ChevronRight } from 'lucide-react';
+
+const romanNumerals = ['I', 'II', 'III', 'IV', 'V'];
+
+const summaryModules = [
+  {
+    roman: 'I',
+    title: 'Kompyuter bilan tanishuv',
+    count: '3 ta mavzu',
+    desc: 'Kompyuter, operatsion tizim, internet va brauzerlar',
+  },
+  {
+    roman: 'II',
+    title: 'Word',
+    count: '9 ta mavzu',
+    desc: 'Hujjatlar, stillar, jadvallar, rasmlar va boshqa imkoniyatlar',
+  },
+  {
+    roman: 'III',
+    title: 'Excel',
+    count: '8 ta mavzu',
+    desc: 'Jadvallar, formulalar, funksiyalar, tahlil va hisobotlar',
+  },
+  {
+    roman: 'IV',
+    title: 'PowerPoint',
+    count: '2 ta mavzu',
+    desc: 'Slaydlar, dizayn va taqdimotlar',
+  },
+  {
+    roman: 'V',
+    title: 'Amaliy qism',
+    count: '2 ta mavzu',
+    desc: 'Printer, skaner bilan ishlash va yakuniy imtihon',
+  },
+];
 
 export default function LessonsSection({ onOpenPreview }) {
-  // 1-modul boshlang'ich holatda ochiq turadi
-  const [openModules, setOpenModules] = useState([1]);
-
-  const toggleModule = (id) => {
-    if (openModules.includes(id)) {
-      setOpenModules(openModules.filter((mId) => mId !== id));
-    } else {
-      setOpenModules([...openModules, id]);
-    }
-  };
-
-  const expandAll = () => setOpenModules([1, 2, 3, 4, 5]);
-  const collapseAll = () => setOpenModules([]);
+  const [showFullDetails, setShowFullDetails] = useState(false);
+  const [openModuleId, setOpenModuleId] = useState(1);
 
   return (
-    <section id="lessons" className="py-16 sm:py-20 max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-      {/* Sarlavha & Filtrlar */}
-      <div className="text-center space-y-3 mb-8 sm:mb-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#104c96] text-xs font-bold shadow-xs">
-          <Layers className="w-3.5 h-3.5" />
-          <span>Tizimli Ta'lim Dasturi • 5 Modul • 24 ta Dars</span>
-        </div>
+    <section id="lessons" className="py-10 sm:py-16 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        {/* Main Reference Card: Kurs dasturi (24 ta mavzu) */}
+        <div className="dark-glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <div className="absolute -right-24 -bottom-24 w-96 h-96 bg-[#a3e635]/12 blur-[100px] rounded-full pointer-events-none" />
 
-        <h2 className="text-2xl xs:text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          Kursning To'liq Dasturi va Rejasi
-        </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            {/* Left Heading */}
+            <div className="lg:col-span-3 flex flex-col items-start gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-[#a3e635]/15 border border-[#a3e635]/40 flex items-center justify-center text-[#a3e635] shrink-0">
+                  <ClipboardList className="w-6 h-6" />
+                </div>
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">
+                    Kurs dasturi
+                  </h2>
+                  <p className="text-sm sm:text-base font-bold text-[#a3e635]">
+                    (24 ta mavzu)
+                  </p>
+                </div>
+              </div>
 
-        <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto leading-relaxed px-2 sm:px-0">
-          Har bir modul noldan boshlab amaliy natijaga olib chiqadi. Modulni bosing va darslar jadvalini batafsil ko'ring.
-        </p>
-
-        {/* Tezkor Boshqaruv Tugmalari */}
-        <div className="pt-2 flex items-center justify-center gap-2 sm:gap-3 text-xs font-semibold">
-          <button
-            onClick={expandAll}
-            className="px-3.5 sm:px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-xs transition-all cursor-pointer active:scale-95"
-          >
-            Barchasini ochish
-          </button>
-          <button
-            onClick={collapseAll}
-            className="px-3.5 sm:px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-xs transition-all cursor-pointer active:scale-95"
-          >
-            Barchasini yopish
-          </button>
-        </div>
-      </div>
-
-      {/* 5 ta Modul (Akkordeon) */}
-      <div className="space-y-4">
-        {modules5Data.map((mod) => {
-          const isOpen = openModules.includes(mod.id);
-          return (
-            <div
-              key={mod.id}
-              className={`bg-white rounded-2xl border transition-all duration-200 overflow-hidden ${
-                isOpen
-                  ? 'border-blue-300/80 shadow-md shadow-slate-200/50'
-                  : 'border-slate-200/90 shadow-xs hover:border-slate-300'
-              }`}
-            >
-              {/* Modul Sarlavhasi (Bosiladigan Accordion Bar) */}
               <button
-                onClick={() => toggleModule(mod.id)}
-                className={`w-full p-3.5 sm:p-5 flex items-center justify-between gap-2.5 sm:gap-4 transition-colors text-left cursor-pointer active:bg-slate-100/60 ${
-                  isOpen ? 'bg-slate-50/80' : 'hover:bg-slate-50/80'
-                }`}
+                onClick={() => setShowFullDetails(!showFullDetails)}
+                className="mt-2 inline-flex items-center gap-2 text-xs font-bold text-[#a3e635] hover:text-white bg-[#a3e635]/10 hover:bg-[#a3e635]/20 border border-[#a3e635]/30 px-4 py-2 rounded-xl transition-all cursor-pointer"
               >
-                <div className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
-                  <div
-                    style={{ backgroundColor: mod.color }}
-                    className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-white font-black text-xs sm:text-sm shrink-0 shadow-xs"
-                  >
-                    0{mod.id}
-                  </div>
-                  <div className="min-w-0 flex-1 pr-1">
-                    <h3 className="text-xs xs:text-sm sm:text-base lg:text-lg font-extrabold text-slate-900 leading-snug break-words">
-                      {mod.title}
+                <span>{showFullDetails ? "Batafsil ro'yxatni yopish" : "24 ta darsni ko'rish"}</span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${showFullDetails ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+
+            {/* Center: I - V Roman Module List */}
+            <div className="lg:col-span-5 space-y-4">
+              {summaryModules.map((mod, idx) => (
+                <div
+                  key={idx}
+                  onClick={() => {
+                    setShowFullDetails(true);
+                    setOpenModuleId(idx + 1);
+                  }}
+                  className="flex items-start gap-3 group cursor-pointer"
+                >
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#a3e635] mt-2 shrink-0 shadow-[0_0_10px_#a3e635]" />
+                  <div>
+                    <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-[#a3e635] transition-colors">
+                      {mod.roman}. {mod.title}{' '}
+                      <span className="text-slate-400 font-semibold text-xs sm:text-sm">
+                        ({mod.count})
+                      </span>
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 font-normal line-clamp-1 sm:line-clamp-none">
-                      {mod.subtitle}
+                    <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                      {mod.desc}
                     </p>
                   </div>
                 </div>
+              ))}
+            </div>
 
-                <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-                  <span className="text-[10px] sm:text-xs font-bold bg-[#e8f8f0] text-[#27ae60] border border-[#27ae60]/20 px-2 sm:px-3 py-1 rounded-lg whitespace-nowrap">
-                    {mod.lessonsCount} dars
-                  </span>
+            {/* Right: Curriculum Laptop */}
+            <div className="lg:col-span-4 flex justify-center lg:justify-end">
+              <img
+                src="/curriculum-laptop.jpg"
+                alt="Kurs dasturi — 24 ta amaliy mavzu"
+                className="w-full max-w-xs sm:max-w-sm rounded-2xl object-cover shadow-[0_15px_45px_-10px_rgba(163,230,53,0.2)] border border-lime-500/20"
+              />
+            </div>
+          </div>
+
+          {/* Expandable Full 24 Lessons Accordion */}
+          {showFullDetails && (
+            <div className="mt-8 pt-8 border-t border-lime-500/20 space-y-3 relative z-10">
+              {modules5Data.map((mod, idx) => {
+                const isOpen = openModuleId === mod.id;
+                return (
                   <div
-                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 transition-transform duration-200 shrink-0 ${
-                      isOpen ? 'rotate-180 bg-blue-50 text-[#104c96]' : ''
-                    }`}
+                    key={mod.id}
+                    className="rounded-2xl bg-[#050c07]/90 border border-lime-500/20 overflow-hidden"
                   >
-                    <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  </div>
-                </div>
-              </button>
-
-              {/* Modul Darslari (Ochilganda Ko'rinadi) */}
-              {isOpen && (
-                <div className="border-t border-slate-100 bg-white">
-                  {/* MOBILE VIEW (< 640px): Thumb-friendly responsive card list */}
-                  <div className="block sm:hidden p-3 space-y-3">
-                    {mod.lessons.map((lesson) => (
-                      <div
-                        key={lesson.number}
-                        className="space-y-2.5 bg-slate-50/70 p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs"
-                      >
-                        {/* Top info row */}
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="inline-block font-mono font-bold text-xs px-2 py-0.5 rounded-md bg-[#e8f8f0] text-[#27ae60] border border-[#27ae60]/20">
-                              Dars {lesson.number < 10 ? `0${lesson.number}` : lesson.number}
-                            </span>
-                            {lesson.isPreview ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-rose-50 text-rose-700 px-2 py-0.5 rounded-md border border-rose-200">
-                                <Play className="w-2.5 h-2.5 fill-rose-700" />
-                                Bepul Ochiq
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-slate-200/70 text-slate-700 px-2 py-0.5 rounded-md">
-                                Yopiq Guruh
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="flex items-center gap-1 text-[11px] text-slate-500 font-medium shrink-0">
-                            <Clock className="w-3 h-3 text-slate-400" />
-                            <span>{lesson.duration}</span>
-                          </div>
-                        </div>
-
-                        {/* Title & Desc */}
-                        <div>
-                          <h4 className="font-bold text-slate-900 text-sm leading-snug">
-                            {lesson.title}
+                    <button
+                      onClick={() => setOpenModuleId(isOpen ? null : mod.id)}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-lime-500/5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-8 h-8 rounded-lg bg-[#a3e635]/15 border border-[#a3e635]/40 text-[#a3e635] text-xs font-black flex items-center justify-center shrink-0">
+                          {romanNumerals[idx]}
+                        </span>
+                        <div className="min-w-0">
+                          <h4 className="text-sm sm:text-base font-bold text-white truncate">
+                            {mod.title}
                           </h4>
-                          <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                            {lesson.desc}
-                          </p>
-                        </div>
-
-                        {/* Action Button */}
-                        <div className="pt-1">
-                          {lesson.isPreview ? (
-                            <button
-                              onClick={onOpenPreview}
-                              className="w-full inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer min-h-[44px]"
-                            >
-                              <Play className="w-3.5 h-3.5 fill-white" />
-                              <span>1-Darsni ko'rish (Bepul)</span>
-                            </button>
-                          ) : (
-                            <a
-                              href="https://t.me/temuurbek_21"
-                              target="_blank"
-                              rel="noreferrer"
-                              className="w-full inline-flex items-center justify-center gap-2 bg-[#0088cc] hover:bg-[#007cb8] text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-xs transition-all active:scale-95 min-h-[44px]"
-                            >
-                              <Send className="w-3.5 h-3.5" />
-                              <span>Telegram guruhda ochish</span>
-                            </a>
-                          )}
+                          <p className="text-xs text-slate-400 truncate">{mod.subtitle}</p>
                         </div>
                       </div>
-                    ))}
-                  </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="text-xs font-bold text-[#a3e635] hidden sm:inline">
+                          {mod.lessonsCount} ta dars
+                        </span>
+                        <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-[#a3e635]' : ''}`} />
+                      </div>
+                    </button>
 
-                  {/* DESKTOP & TABLET VIEW (>= 640px): Clean Multi-Column Table */}
-                  <div className="hidden sm:block p-4 lg:p-6 overflow-x-auto">
-                    <table className="w-full text-left border-collapse min-w-[620px]">
-                      <thead>
-                        <tr className="text-[11px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50/80 border-b border-slate-200/80">
-                          <th className="py-3 px-3.5 w-14 text-center rounded-l-xl">№</th>
-                          <th className="py-3 px-3.5">Dars Nomi va Mazmuni</th>
-                          <th className="py-3 px-3.5 w-28">Davomiyligi</th>
-                          <th className="py-3 px-3.5 w-32">Holati</th>
-                          <th className="py-3 px-3.5 w-36 text-right rounded-r-xl">Amal</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
+                    {isOpen && (
+                      <div className="px-5 pb-4 pt-2 border-t border-lime-500/10 divide-y divide-white/5">
                         {mod.lessons.map((lesson) => (
-                          <tr
+                          <div
                             key={lesson.number}
-                            className="hover:bg-slate-50/80 transition-colors group"
+                            className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                           >
-                            {/* № */}
-                            <td className="py-3.5 px-3.5 text-center align-top">
-                              <span className="inline-block font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#e8f8f0] text-[#27ae60] border border-[#27ae60]/20">
-                                {lesson.number < 10 ? `0${lesson.number}` : lesson.number}
+                            <div className="flex items-start gap-3">
+                              <span className="text-xs font-extrabold text-[#a3e635] bg-[#a3e635]/10 px-2 py-0.5 rounded-md mt-0.5">
+                                #{lesson.number}
                               </span>
-                            </td>
-
-                            {/* Dars Nomi va Mazmuni */}
-                            <td className="py-3.5 px-3.5 align-top">
-                              <div className="font-bold text-slate-900 text-sm group-hover:text-[#104c96] transition-colors">
-                                {lesson.title}
+                              <div>
+                                <h5 className="text-xs sm:text-sm font-bold text-slate-100">
+                                  {lesson.title}
+                                </h5>
+                                <p className="text-[11px] text-slate-400 mt-0.5">{lesson.desc}</p>
                               </div>
-                              <div className="text-xs text-slate-500 mt-1 leading-relaxed max-w-xl">
-                                {lesson.desc}
-                              </div>
-                            </td>
-
-                            {/* Vaqti */}
-                            <td className="py-3.5 px-3.5 align-top text-slate-600 whitespace-nowrap text-xs">
-                              <div className="flex items-center gap-1.5 mt-0.5">
-                                <Clock className="w-3.5 h-3.5 text-slate-400" />
-                                <span className="font-medium">{lesson.duration}</span>
-                              </div>
-                            </td>
-
-                            {/* Holati */}
-                            <td className="py-3.5 px-3.5 align-top whitespace-nowrap">
-                              {lesson.isPreview ? (
-                                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-md border border-rose-200">
-                                  <Play className="w-2.5 h-2.5 fill-rose-700" />
-                                  Bepul Ochiq
-                                </span>
-                              ) : (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md border border-slate-200/60">
-                                  Yopiq Guruh
-                                </span>
-                              )}
-                            </td>
-
-                            {/* Harakat / Link */}
-                            <td className="py-3.5 px-3.5 align-top text-right whitespace-nowrap">
+                            </div>
+                            <div className="flex items-center gap-2.5 shrink-0 pl-9 sm:pl-0">
+                              <span className="text-[11px] text-slate-400">{lesson.duration}</span>
                               {lesson.isPreview ? (
                                 <button
                                   onClick={onOpenPreview}
-                                  className="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs transition-all cursor-pointer active:scale-95"
+                                  className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#a3e635] text-[#050a07] px-3 py-1.5 rounded-lg hover:bg-[#bef264] cursor-pointer"
                                 >
-                                  <Play className="w-3 h-3 fill-white" />
-                                  <span>Videoni ko'rish</span>
+                                  <PlayCircle className="w-3.5 h-3.5" />
+                                  <span>Bepul ko&apos;rish</span>
                                 </button>
                               ) : (
                                 <a
                                   href="https://t.me/temuurbek_21"
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex items-center gap-1.5 bg-[#0088cc]/10 hover:bg-[#0088cc] text-[#0088cc] hover:text-white border border-[#0088cc]/25 text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs transition-all"
+                                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#a3e635] bg-[#a3e635]/10 border border-[#a3e635]/30 px-3 py-1.5 rounded-lg hover:bg-[#a3e635]/20"
                                 >
                                   <Send className="w-3 h-3" />
-                                  <span>Telegramda</span>
+                                  <span>Yopiq guruh</span>
                                 </a>
                               )}
-                            </td>
-                          </tr>
+                            </div>
+                          </div>
                         ))}
-                      </tbody>
-                    </table>
+                      </div>
+                    )}
                   </div>
-                </div>
-              )}
+                );
+              })}
             </div>
-          );
-        })}
+          )}
+        </div>
+
+        {/* 4 Bottom Guarantees Strip (matching reference directly below Kurs dasturi) */}
+        <div className="dark-glass-card rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-lime-500/15">
+          <div className="flex items-center gap-3 pt-2 sm:pt-0 sm:px-2">
+            <div className="w-10 h-10 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 12 12 17 22 12" />
+                <polyline points="2 17 12 22 22 17" />
+              </svg>
+            </div>
+            <span className="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
+              Nazariya va amaliy mashg&apos;ulotlar
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-4">
+            <div className="w-10 h-10 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="2" y1="20" x2="22" y2="20" />
+              </svg>
+            </div>
+            <span className="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
+              Amaliy loyihalar va topshiriqlar
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-4">
+            <div className="w-10 h-10 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <span className="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
+              Tajribali o&apos;qituvchilar
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-4">
+            <div className="w-10 h-10 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 flex items-center justify-center text-[#a3e635] shrink-0">
+              <CheckCircle2 className="w-5 h-5" />
+            </div>
+            <span className="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
+              Kurs yakunida bilimni baholash
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-
